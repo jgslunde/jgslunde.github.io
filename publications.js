@@ -7,7 +7,6 @@ const PUBLICATIONS = [
   {"y": 2026, "a": "Galloway et al.", "t": "Cosmoglobe DR2. IV. Modelling starlight in DIRBE with Gaia and WISE", "v": "arXiv:2601.07831", "u": "https://arxiv.org/abs/2601.07831"},
   {"y": 2026, "a": "Gjerløw et al.", "t": "Cosmoglobe DR2. VII. Towards a concordance model of large-scale thermal dust emission for microwave and infrared frequencies", "v": "arXiv:2601.07822", "u": "https://arxiv.org/abs/2601.07822"},
   {"y": 2026, "a": "Gjerløw et al.", "t": "Cosmoglobe DR2. V. Spatial correlations between thermal dust and ionized carbon emission in Planck HFI and COBE-DIRBE", "v": "arXiv:2601.07818", "u": "https://arxiv.org/abs/2601.07818"},
-  {"y": 2025, "a": "Lunde et al.", "t": "Separation of gain fluctuations and continuum signals in total power spectrometers with application to COMAP", "v": "arXiv:2510.23502", "u": "https://arxiv.org/abs/2510.23502"},
   {"y": 2025, "a": "Dunne et al.", "t": "Three-dimensional stacking as a line intensity mapping statistic", "v": "A&A 702, A247", "u": "https://doi.org/10.1051/0004-6361/202554780"},
   {"y": 2025, "a": "Harper et al.", "t": "COMAP Galactic science I: observations of spinning dust emission at 30 GHz in dark clouds surrounding the λ-Orionis H II region", "v": "MNRAS 536, 2914", "u": "https://doi.org/10.1093/mnras/stae2749"},
   {"y": 2024, "a": "Chung et al.", "t": "COMAP Pathfinder – Season 2 results: III. Implications for cosmic molecular gas content at z∼3", "v": "A&A 691, A337", "u": "https://doi.org/10.1051/0004-6361/202451122"},
