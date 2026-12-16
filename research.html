@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Research &ndash; Jonas G. S. Lunde</title>
+<meta name="description" content="Research by Jonas G. S. Lunde: the COMAP line intensity mapping project and the Cosmoglobe collaboration.">
+<link rel="canonical" href="https://jonaslunde.com/research">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research &ndash; Jonas G. S. Lunde">
+<meta property="og:description" content="The COMAP line intensity mapping project and the Cosmoglobe collaboration.">
+<meta property="og:url" content="https://jonaslunde.com/research">
+<meta property="og:image" content="https://jonaslunde.com/media/sky_model_preview.jpg">
+<meta property="og:image:width" content="1240">
+<meta property="og:image:height" content="650">
+<meta property="og:image:alt" content="All-sky map of the sky emission at 1 GHz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <script src="sidebar.js"></script>
+  <main class="research">
+
+    <section class="card" id="comap">
+      <h2>COMAP</h2>
+      <p class="sub">The CO Mapping Array Project</p>
+      <!-- TODO: Maybe add an intro about LIM-->
+      <p>COMAP aims to create huge 3D maps of the young Universe by measuring the line emission from carbon monoxide (CO). We use a technique called line intensity mapping (LIM), where instead of targeting and cataloging galaxies individually, we create diffuse maps of a specific line emission, in our case the CO(1&ndash;0) transition. This means that we get contributions from the entire matter density field, not just the contribution from the brightest galaxies that are easiest to observe.</p>
+      <p>The COMAP Pathfinder instrument is a 19-feed, 26&ndash;34&nbsp;GHz receiver on a 10.4&nbsp;m telescope at the Owens Valley Radio Observatory. I have spent a lot of my <a href="https://nva.sikt.no/registration/019c9319df9e-6b05d545-91de-4a32-954c-67f275f62e44" target="_blank" rel="noopener">master's</a> and <a href="https://nva.sikt.no/registration/019c56d5d1bf-6dfbc510-7346-4f81-b127-8feffff0e94e" target="_blank" rel="noopener">PhD</a> developing and improving the COMAP data analysis pipeline, including systematics mitigation, ground pickup modeling, gain calibration, and power spectrum analysis. I played a central role in the COMAP Season&nbsp;2 analysis, and am now working towards the Season&nbsp;3 results.</p>
+      <figure>
+        <video class="fig loop" muted loop playsinline preload="none" poster="media/drone_poster.jpg"
+               data-full="media/drone_AV1_CFG42.webm" data-full-type='video/webm; codecs="av01.0.08M.08"'
+               aria-label="Drone footage of the Owens Valley Radio Observatory, home of the COMAP Pathfinder">
+          <source src="media/drone_h264_540p_CFG28.mp4" type="video/mp4">
+        </video>
+        <figcaption>Personal drone footage of the COMAP instrument, located at the Owens Valley Radio Observatory (OVRO).</figcaption>
+      </figure>
+      <p class="links"><a href="https://github.com/COMAP-LIM/pipeline" target="_blank" rel="noopener">Pipeline code</a><a href="https://doi.org/10.1051/0004-6361/202451121" target="_blank" rel="noopener">Season 2: data processing</a><a href="https://doi.org/10.1051/0004-6361/202558006" target="_blank" rel="noopener">Gain calibration</a></p>
+    </section>
+
+    <section class="card" id="cosmoglobe">
+      <h2>Cosmoglobe</h2>
+      <p class="sub">End-to-end Bayesian analysis of CMB and other astronomical data</p>
+      <p>Cosmoglobe is a collaboration for ambitious and robust astronomical data analysis efforts through a Gibbs sampling framework called Commander. The core idea in this analysis is:</p>
+      <ul>
+        <li>Write down a complete forward data model for how the output of the detectors depends on the different components on the sky, the noise properties of the instrument, the amplifier gains, etc...</li>
+        <li>Include multiple experiments directly in the statistical framework, such that they can help break each other's degeneracies.</li>
+        <li>Invert the model by Gibbs sampling over each free parameter, resulting in a complete description of the posterior distribution of both the sky and the instrument behavior.</li>
+      </ul>
+      <p>The Cosmoglobe collaboration has already applied this framework to a series of legacy CMB datasets, and is actively working on incorporating many more.</p>
+
+      <figure>
+        <video class="fig loop" muted loop playsinline preload="none" poster="media/sky_model_poster.jpg" style="aspect-ratio:1240/828"
+               aria-label="All-sky maps of the modeled sky emission, from radio to infrared wavelengths">
+          <source src="media/sky_model.mp4" type="video/mp4">
+        </video>
+          <figcaption>
+            The current Cosmoglobe sky model, all the way from radio to infrared frequencies.
+          </figcaption>
+      </figure>
+
+      <div class="part">
+        <h3>Commander4</h3>
+        <p>I am the main developer of Commander4, a ground-up rewrite of the Commander framework, with massive scalability in mind. The end-to-end Gibbs sampling approach employed by Cosmoglobe is computationally very expensive, and Commander4 is capable of running on a virtually unlimited number of parallel compute nodes. This enables the analysis of Petabyte-sized datasets like Simons Observatory and LiteBIRD.</p>
+        <p class="links"><a href="https://github.com/Cosmoglobe/Commander4/" target="_blank" rel="noopener">Code</a></p>
+      </div>
+
+      <div class="part">
+        <h3>Planck LFI and WMAP</h3>
+        <p>Reprocessed from raw data in BeyondPlanck and Cosmoglobe DR1: improved WMAP maps, a full-sky polarized synchrotron model, and limits on cosmic birefringence.</p>
+        <p class="links"><a href="https://doi.org/10.1051/0004-6361/202244953" target="_blank" rel="noopener">BeyondPlanck I</a><a href="https://doi.org/10.1051/0004-6361/202346414" target="_blank" rel="noopener">Cosmoglobe DR1 I</a></p>
+      </div>
+
+      <div class="part">
+        <h3>COBE-DIRBE</h3>
+        <p>Cosmoglobe DR2 is a reanalysis of the data from COBE-DIRBE, a satellite that observed in the infrared. The analysis includes new models of zodiacal light, and measurements of the cosmic infrared background.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2408.10952" target="_blank" rel="noopener">DR2 I</a><a href="https://arxiv.org/abs/2408.11004" target="_blank" rel="noopener">DR2 III: zodiacal light</a></p>
+      </div>
+
+      <!-- <div class="part">
+        <h3>Planck HFI and thermal dust</h3>
+        <p>Planck HFI and DIRBE together, separating hot and cold Galactic dust and working towards one dust model from microwave to infrared.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2601.10640" target="_blank" rel="noopener">DR2 VI</a><a href="https://arxiv.org/abs/2601.07822" target="_blank" rel="noopener">DR2 VII</a></p>
+      </div> -->
+
+      <!-- <div class="part">
+        <h3>OpenHFI</h3>
+        <p>An ongoing reanalysis of the Planck HFI data with Commander.</p>
+      </div>
+
+      <div class="part">
+        <h3>AKARI</h3>
+        <p>The Japanese AKARI satellite mapped the whole sky in the far infrared between 65 and 160&nbsp;&mu;m, at much higher resolution than DIRBE. There is an ongoing effort to reanalyze this data in the Commander framework.</p>
+      </div> -->
+
+      <div class="part">
+        <h3>Simons Observatory</h3>
+        <p>Simons Observatory started observing only in 2025, and now has over 100,000 detectors across its telescopes. This will give both incredible sensitivity and enormous data volumes over the coming years. Its raw data size is far beyond what earlier versions of Commander could handle, and is one of the main reasons for the development of Commander4.</p>
+        <p class="links"><a href="https://simonsobservatory.org/" target="_blank" rel="noopener">Simons Observatory</a></p>
+      </div>
+
+      <div class="part">
+        <h3>LiteBIRD</h3>
+        <p>A JAXA-led satellite planned for the 2030s, which will map the polarization of the CMB over the full sky, searching for the imprint of primordial gravitational waves. Its sensitivity makes a complete model of the instrument and the foregrounds essential, which is what Commander is built for.</p>
+      </div>
+    </section>
+
+    <p class="links">All papers are listed under <a href="publications">Publications</a>.</p>
+  </main>
+</div>
+<script src="lightbox.js"></script>
+<script src="life.js"></script>
+</body>
+</html>

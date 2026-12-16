@@ -1,5 +1,5 @@
 /* The site is dark only. Printing switches to dark ink on white, at the bottom of this file. */
-:root { color-scheme:dark; --bg:#121413; --ink:#f0f3e7; --soft:#979c93; --line:#30352f; --accent:#8bd0b7; --h1:rgb(140, 225, 255); --h2:rgb(140, 225, 255); --h3:rgb(180, 225, 255); --h4:rgb(220, 225, 255); }
+:root { color-scheme:dark; --bg:#121413; --ink:#f0f3e7; --soft:#979c93; --line:#30352f; --accent:#8bd0b7; --h1:rgb(163, 228, 171); --h2:rgb(163, 228, 171); --h3:rgb(190, 231, 192); --h4:rgb(216, 234, 212); }
 * { box-sizing:border-box; }
 html { scrollbar-gutter:stable; }
 body { margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.55 "Libre Franklin", system-ui, sans-serif; }
@@ -133,6 +133,7 @@ img.fig, video.fig, img.photo { display:block; padding:0; border:0; object-fit:c
 .about figcaption, .research figcaption { margin-top:.4rem; color:var(--soft); font-size:.8rem; line-height:1.4; }
 .links { color:var(--soft); font-size:.84rem; margin:0; }
 .links a { margin-right:1rem; display:inline-block; white-space:nowrap; }
+.links a:last-child { margin-right:0; }
 
 .about .banner { position:relative; }
 .about .banner img { display:block; width:100%; height:auto; aspect-ratio:5/2; object-fit:cover; object-position:50% 38%; border-radius:2px; }
@@ -159,17 +160,19 @@ img.fig, video.fig, img.photo { display:block; padding:0; border:0; object-fit:c
 .about .card:hover b { color:var(--accent); }
 .about .rest p { margin:0 0 1rem; max-width:34rem; }
 
-.research > section { margin-bottom:3rem; }
-.research > section > h2 { font-size:1.35rem; color:var(--ink); margin:0 0 .2rem; letter-spacing:-.01em; }
-.research .sub { margin:0 0 .9rem; color:var(--soft); font-size:.9rem; }
-.research .lead { max-width:36rem; margin:0 0 1.3rem; }
-.research .card { display:grid; grid-template-columns:minmax(0,1fr) 9rem; gap:1.4rem; padding:1.2rem 1.4rem; margin-bottom:.9rem; }
-.research .card h3 { font-size:1rem; font-weight:600; margin:0 0 .3rem; }
-.research .card p { margin:0 0 .6rem; font-size:.95rem; }
+/* Research: one card per project, with its topics as ruled sections inside the card. */
+.research > .card { padding:1.6rem 1.8rem 1.4rem; margin-bottom:1.75rem; }
+.research .card h2 { font-size:1.2rem; color:var(--ink); margin:0; letter-spacing:-.01em; }
+.research .sub { margin:.1rem 0 1rem; color:var(--soft); font-size:.9rem; }
+.research .card p, .research .card ul { margin:0 0 .9rem; }
+.research .card ul { padding-left:1.2rem; }
+.research .card li { margin-bottom:.3rem; }
+.research .card figure { margin:1.2rem 0; }
+.research .card .fig { width:100%; height:auto; aspect-ratio:16/9; border-radius:2px; }
 .research .card p.links { margin:0; font-size:.84rem; }
-.research .card .fig { width:100%; height:auto; aspect-ratio:1; }
-.research .card.big { grid-template-columns:minmax(0,1fr) 13rem; padding:1.5rem 1.6rem; }
-.research .card.big .fig { aspect-ratio:4/5; }
+.research .part { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.2rem; }
+.research .part h3 { font-size:1rem; font-weight:600; margin:0 0 .3rem; }
+.research .part p { margin:0 0 .5rem; font-size:.95rem; }
 @media (max-width:720px) {
   .about .banner img { aspect-ratio:2/1; }
   .about .banner figcaption { font-size:.7rem; }
@@ -178,8 +181,7 @@ img.fig, video.fig, img.photo { display:block; padding:0; border:0; object-fit:c
   .about .now { display:block; }
   .about .now ul { margin-top:.7rem; }
   .about .projects { grid-template-columns:1fr; }
-  .research .card, .research .card.big { grid-template-columns:1fr; }
-  .research .card .fig, .research .card.big .fig { aspect-ratio:2/1; }
+  .research > .card { padding:1.2rem 1.1rem 1rem; }
 }
 
 /* Click to enlarge, with lightbox.js: looping videos (video.loop) and images (img.zoom). */
