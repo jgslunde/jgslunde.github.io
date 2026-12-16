@@ -6,9 +6,10 @@
   document.currentScript.insertAdjacentHTML("afterend", `
 <aside>
   <h1><a href="./">Jonas G. S. Lunde</a></h1>
-  <p class="who">Postdoctoral Researcher,<br>Institute of Theoretical Astrophysics,<br>University of Oslo<br><a href="mailto:j.g.s.lunde@astro.uio.no">j.g.s.lunde@astro.uio.no</a></p>
+  <p class="who">Postdoctoral Researcher,<br>Institute of Theoretical Astrophysics,<br>University of Oslo<br>Room 108, Svein Rosselands hus<br><a href="mailto:j.g.s.lunde@astro.uio.no">j.g.s.lunde@astro.uio.no</a></p>
   <nav>
     <a href="./">About me</a>
+    <a href="research">Research</a>
     <a href="side-projects">Side projects</a>
     <a href="cv">CV</a>
     <a href="publications">Publications</a>

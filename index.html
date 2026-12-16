@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Jonas G. S. Lunde</title>
 <meta name="description" content="Jonas G. S. Lunde, postdoctoral researcher in astrophysics at the University of Oslo.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +19,42 @@
 <div class="page">
   <script src="sidebar.js"></script>
   <main>
-    <section>
-      <p class="bio">Postdoctoral researcher in astrophysics at the Institute for Theoretical Astrophysics, University of Oslo. I work on line intensity mapping with the COMAP project, and global Bayesian CMB analysis with the Cosmoglobe collaboration.</p>
+    <section class="about">
+      <figure class="banner">
+        <img class="zoom" src="media/COMAP_at_night_1600.jpg" data-full="media/COMAP_at_night_2560.jpg" alt="The COMAP telescope (located at OVRO) and its neighbors at night.">
+        <figcaption>The COMAP instrument at night</figcaption>
+      </figure>
+      <div class="intro">
+        <figure class="portrait">
+          <img class="photo" src="media/me.jpg" alt="Jonas G. S. Lunde">
+          <figcaption>Me (allegedly)</figcaption>
+        </figure>
+        <p class="bio">I'm currently a postdoctoral researcher at the Institute of Theoretical Astrophysics, University of Oslo. My two main projects are COMAP, a line intensity mapping experiment, and Commander4, a massively parallel Gibbs sampling framework for Bayesian CMB analysis. My favorite things are cats and computers.</p>
+      </div>
+
+      <!-- What I'm doing at the moment.-->
+      <div class="now">
+        <h2>Working on<small>Updated:<br>December 2026</small></h2>
+        <div>
+          <ul>
+            <li>Getting Commander4 to feature parity with Commander3.</li>
+            <li>Testing preliminary Planck HFI, AKARI, and SO runs in Commander4.</li>
+            <li>The COMAP Season 3 analysis.</li>
+            <li>Training an <a href="notes/MCTS_RL_engine_part_1">AlphaZero-inspired engine</a> for <a href="https://tafl.jonaslunde.com" target="_blank" rel="noopener">Tafl-style board games</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>My main projects</h2>
+      <div class="projects">
+        <a class="card" href="research#cosmoglobe"><b>Cosmoglobe</b><span>An effort to apply the Bayesian Commander framework to a wide range of past, present, and future astronomical surveys, including WMAP, Planck, COBE-DIRBE, LiteBIRD, SO, and many others.</span></a>
+        <a class="card" href="research#comap"><b>COMAP</b><span>The world's leading CO line intensity mapping experiment, measuring the diffuse emission of CO from galaxies eleven billion years ago.</span></a>
+      </div>
+
     </section>
   </main>
 </div>
+<script src="lightbox.js"></script>
 <script src="life.js"></script>
 </body>
 </html>

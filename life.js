@@ -16,7 +16,6 @@
     return { box, canvas, ctx: canvas.getContext("2d") };
   });
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const scheme = matchMedia("(prefers-color-scheme: dark)");
   const stepEvery = Math.round(STEP / TICK);
   let cols, rows, cells, next, level, from, ink, timer, ticks = 0, generation = 0;
 
@@ -102,6 +101,5 @@
 
   colours(); layout();
   addEventListener("resize", layout);
-  scheme.addEventListener("change", () => { colours(); if (!sides[0].box.hidden) draw(); });
   still.addEventListener("change", layout);
 })();

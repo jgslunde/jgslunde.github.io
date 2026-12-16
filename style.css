@@ -1,8 +1,5 @@
-:root { --bg:#fbfbf9; --ink:#20231f; --soft:#6a6f67; --line:#dfe0da; --accent:#1f5c4a; --h1:rgb(10, 95, 130); --h2:rgb(10, 95, 130); --h3:rgb(35, 95, 140); --h4:rgb(65, 75, 130); }
-@media (prefers-color-scheme: dark) {
-  /* :root:not([data-theme="light"]) { --bg:#161917; --ink:#e4e6e0; --soft:#979c93; --line:#30352f; --accent:#7cc3a9; } */
-  :root:not([data-theme="light"]) { --bg:#121413; --ink:#f0f3e7; --soft:#979c93; --line:#30352f; --accent:#8bd0b7; --h1:rgb(140, 225, 255); --h2:rgb(140, 225, 255); --h3:rgb(180, 225, 255); --h4:rgb(220, 225, 255); }
-}
+/* The site is dark only. Printing switches to dark ink on white, at the bottom of this file. */
+:root { color-scheme:dark; --bg:#121413; --ink:#f0f3e7; --soft:#979c93; --line:#30352f; --accent:#8bd0b7; --h1:rgb(140, 225, 255); --h2:rgb(140, 225, 255); --h3:rgb(180, 225, 255); --h4:rgb(220, 225, 255); }
 * { box-sizing:border-box; }
 html { scrollbar-gutter:stable; }
 body { margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.55 "Libre Franklin", system-ui, sans-serif; }
@@ -126,4 +123,81 @@ main hr { margin:2rem 0; border:0; border-top:1px solid var(--line); }
   .note article { position:relative; }
   .note .info { position:static; }
   .note .info > span { top:auto; left:0; right:0; width:auto; margin-top:1.5rem; }
+}
+
+/* About me (index.html) and Research. Cards are lifted a little off the background. */
+.card { display:block; background:color-mix(in srgb, var(--ink) 5%, var(--bg)); border:1px solid var(--line); border-radius:3px; }
+.fig, .photo { display:flex; align-items:center; justify-content:center; padding:.5rem; border:1px dashed var(--line); color:var(--soft); font-size:.8rem; text-align:center; }
+img.fig, video.fig, img.photo { display:block; padding:0; border:0; object-fit:cover; }
+.about figure, .research figure { margin:0; }
+.about figcaption, .research figcaption { margin-top:.4rem; color:var(--soft); font-size:.8rem; line-height:1.4; }
+.links { color:var(--soft); font-size:.84rem; margin:0; }
+.links a { margin-right:1rem; display:inline-block; white-space:nowrap; }
+
+.about .banner { position:relative; }
+.about .banner img { display:block; width:100%; height:auto; aspect-ratio:5/2; object-fit:cover; object-position:50% 38%; border-radius:2px; }
+.about .banner figcaption { position:absolute; right:.7rem; bottom:.45rem; margin:0; color:rgb(255 255 255 / .6); font-size:.78rem; pointer-events:none; }
+/* The portrait rests on the lower edge of the banner, and the bio wraps around it. */
+.about .intro { display:flow-root; margin-bottom:2.2rem; }
+.about .portrait { float:left; position:relative; width:9rem; margin:-1rem 1rem .5rem 1.4rem; }
+.about .portrait .photo { width:100%; height:auto; border:4px solid var(--bg); border-radius:2px; }
+.about .portrait figcaption { margin-top:0; padding-left:4px; }
+.about .intro .bio { max-width:none; padding-top:.9rem; font-size:1.05rem; }
+/* A short, dated list of what I'm doing at the moment. */
+.about .now { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:1.6rem; margin:0 0 2.4rem; padding:1.1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.about .now h2 { margin:0; color:var(--ink); font-size:1rem; font-weight:600; }
+.about .now h2 small { display:block; margin-top:.15rem; color:var(--soft); font-size:.84rem; font-weight:400; }
+.about .now ul { margin:0; padding-left:1.1rem; }
+.about .now li { margin-bottom:.3rem; }
+.about .now li::marker { color:var(--soft); }
+.about > h2 { margin:0 0 .9rem; color:var(--ink); font-size:1rem; font-weight:600; }
+.about .projects { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2.2rem; }
+.about .card { padding:1.1rem 1.25rem; text-decoration:none; }
+.about .card b { display:block; font-weight:600; margin-bottom:.25rem; }
+.about .card span { display:block; color:var(--soft); font-size:.92rem; line-height:1.45; }
+.about .card:hover { border-color:var(--accent); color:inherit; }
+.about .card:hover b { color:var(--accent); }
+.about .rest p { margin:0 0 1rem; max-width:34rem; }
+
+.research > section { margin-bottom:3rem; }
+.research > section > h2 { font-size:1.35rem; color:var(--ink); margin:0 0 .2rem; letter-spacing:-.01em; }
+.research .sub { margin:0 0 .9rem; color:var(--soft); font-size:.9rem; }
+.research .lead { max-width:36rem; margin:0 0 1.3rem; }
+.research .card { display:grid; grid-template-columns:minmax(0,1fr) 9rem; gap:1.4rem; padding:1.2rem 1.4rem; margin-bottom:.9rem; }
+.research .card h3 { font-size:1rem; font-weight:600; margin:0 0 .3rem; }
+.research .card p { margin:0 0 .6rem; font-size:.95rem; }
+.research .card p.links { margin:0; font-size:.84rem; }
+.research .card .fig { width:100%; height:auto; aspect-ratio:1; }
+.research .card.big { grid-template-columns:minmax(0,1fr) 13rem; padding:1.5rem 1.6rem; }
+.research .card.big .fig { aspect-ratio:4/5; }
+@media (max-width:720px) {
+  .about .banner img { aspect-ratio:2/1; }
+  .about .banner figcaption { font-size:.7rem; }
+  .about .portrait { width:6.5rem; margin:-3rem 1.1rem .4rem .8rem; }
+  .about .intro .bio { font-size:1.05rem; }
+  .about .now { display:block; }
+  .about .now ul { margin-top:.7rem; }
+  .about .projects { grid-template-columns:1fr; }
+  .research .card, .research .card.big { grid-template-columns:1fr; }
+  .research .card .fig, .research .card.big .fig { aspect-ratio:2/1; }
+}
+
+/* Click to enlarge, with lightbox.js: looping videos (video.loop) and images (img.zoom). */
+video.loop, img.zoom { cursor:zoom-in; background:var(--line); }
+video.loop:focus-visible, img.zoom:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.lightbox { width:min(92vw, 150vh); max-width:none; max-height:none; padding:0; border:0; background:none; overflow:visible; }
+.lightbox::backdrop { background:rgb(0 0 0 / .88); }
+.lightbox video, .lightbox img { display:block; width:100%; max-height:88vh; object-fit:contain; background:#000; outline:none; }
+.lightbox img { background:none; cursor:zoom-out; }
+.lightbox [hidden] { display:none; }
+.lightbox .close { position:absolute; right:0; bottom:100%; margin-bottom:.4rem; padding:.2rem 0; font:inherit; font-size:.9rem; color:var(--soft); background:none; border:0; cursor:pointer; }
+.lightbox .close:hover, .lightbox .close:focus-visible { color:var(--ink); }
+.lightbox .close:focus-visible { outline:1px solid var(--soft); outline-offset:2px; }
+
+/* Paper is white, and browsers drop background colours when printing. */
+@media print {
+  :root { color-scheme:light; --bg:#fff; --ink:#20231f; --soft:#5c615a; --line:#d0d2cb; --accent:#1f5c4a; --h1:rgb(10, 95, 130); --h2:rgb(10, 95, 130); --h3:rgb(35, 95, 140); --h4:rgb(65, 75, 130); }
+  .life { display:none; }
+  .page { box-shadow:none; }
+  aside { position:static; }
 }

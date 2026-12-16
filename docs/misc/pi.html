@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Humble Pi &ndash; Jonas G. S. Lunde</title>
 <meta name="description" content="Estimating pi by placing random points in a square and counting how many land inside the circle.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,7 +156,6 @@
   });
   document.getElementById("reset").addEventListener("click", reset);
   addEventListener("resize", () => { drawSquare(); drawHistory(); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colours(); drawSquare(); drawHistory(); });
 
   colours(); reset();
   requestAnimationFrame(frame);
