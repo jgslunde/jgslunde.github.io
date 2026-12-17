@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> An introduction to board game engines: Monte Carlo Tree Searches and Reinforcement Learning &ndash; Jonas G. S. Lunde</title>
+<meta name="color-scheme" content="dark">
+<title>An introduction to board game engines: Monte Carlo Tree Search and Reinforcement Learning &ndash; Jonas G. S. Lunde</title>
 <meta name="description" content="How AlphaZero-style board game engines work: Monte Carlo Tree Search guided by a neural network, trained through self-play reinforcement learning.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
@@ -112,7 +113,7 @@
     These notes are meant partially as a pedagogical intro, and partially as a reference manual for all the various concepts and optimizations you might want to try if you are building an MCTS engine.
     </p>
     <p>
-    Because chess is such a thoroughly explored game, I will use another example: A little known game called <em>Brandubh</em>. If you are uninterested in this, simply skip ahead to <a href="#NN">Neural Networks</a>, it should be possible to follow the text without understanding Brandubh.
+    Because chess is such a thoroughly explored game, I will use another example: a little-known game called <em>Brandubh</em>. If you are uninterested in this, simply skip ahead to <a href="#NN">Neural Networks</a>. It should be possible to follow the text without understanding Brandubh.
     </p>
 
     <h3 id="zero">"Zero" engines</h3>
@@ -121,7 +122,7 @@
     </p>
 
     <p>
-      The "zero" concept strongly distinguishes the MCTS RL engines from the more traditional Minimax alpha/beta pruning engines, like Stockfish. These rely on highly tuned and hand-crafted rules for quickly selecting between good and bad moves, called <span class="info" tabindex="0">"heuristics"<span>Stockfish now uses a neural network for its evaluation instead of human-made heuristics, but still involve a lot of human "non-zero" involvement in how its pruning and search works, value of pieces etc. Ironically, its neural network is largely trained on Leela Chess data.</span></span>.
+      The "zero" concept strongly distinguishes the MCTS RL engines from the more traditional Minimax alpha/beta pruning engines, like Stockfish. These rely on highly tuned and hand-crafted rules for quickly selecting between good and bad moves, called <span class="info" tabindex="0">"heuristics"<span>Stockfish now uses a neural network for its evaluation instead of human-made heuristics, but still involves a lot of human "non-zero" involvement in how its pruning and search works, value of pieces etc. Ironically, its neural network is largely trained on Leela Chess data.</span></span>.
     </p>
 
     <p>
@@ -130,14 +131,14 @@
 
     <h3 id="Brandubh">The rules of Brandubh</h3>
       <p>
-        A few different variations of the game exist. For a complete reference of the Brandubh 2.0 ruleset, see <a href="https://aagenielsen.dk/brandubh2_rules_en.pdf" target="_blank">this leaflet</a>.
+        A few different variations of the game exist. For a complete reference of the Brandubh 2.0 ruleset, see <a href="https://aagenielsen.dk/brandubh2_rules_en.pdf" target="_blank" rel="noopener">this leaflet</a>.
         <br>
       </p>
       <strong>A summary of Brandubh 2.0 rules:</strong>
       <ul>
         <li>Brandubh is played on a 7x7 board, with 8 attacking pieces (black) and 5 defending pieces (white), including the king, located at the center of the board.</li>
-        <li>All pieces move like rooks in Chess, vertically or horizontally as far as they want, but not onto or through other pieces.</li>
-        <li>A piece is captured by being caught, horizontally or vertically, between two hostile squares, during the turn of the opponent. Hostile squares are squares with opponent pieces, the four corners, and the central "throne" square (when un-occupied).</li>
+        <li>All pieces move like rooks in chess, vertically or horizontally as far as they want, but not onto or through other pieces.</li>
+        <li>A piece is captured by being caught, horizontally or vertically, between two hostile squares, during the turn of the opponent. Hostile squares are squares with opponent pieces, the four corners, and the central "throne" square (when unoccupied).</li>
         <li>The central square, the throne, is <em>not</em> hostile to the king (cannot be used in capture of the king), and only the king can move into it, although other pieces can move across it.</li>
         <li>The attackers win by capturing the king.</li>
         <li>The defenders win by escaping the king to one of the four corner squares. Other pieces cannot occupy the corner squares.</li>
@@ -167,23 +168,23 @@
       <li>The value head (the "critic"), $V(s)$: A prediction, between $-1$ and $+1$, of which player is currently in the lead.</li>
     </ul>
     <p>
-    An interesting insight is that the jobs of the value and policy heads are actually not that dissimilar: You could ask the value head what it thinks of the current board compared to the board after each of your legal moves. If the network is well trained, this should agree quite well with the moves recommended by the policy head. You could therefore ask yourself why not just have only a value head. One reason is that this would require running the NN on tens of different board states (i.e. 40 legal moves in the starting position of Brandubh), while the policy head gives you an indication from only a single forward pass. We will also see later that the policy and value heads do well in combination.
+    An interesting insight is that the jobs of the value and policy heads are actually not that dissimilar: You could ask the value head what it thinks of the current board compared to the board after each of your legal moves. If the network is well trained, this should agree quite well with the moves recommended by the policy head. You could therefore ask yourself why not just have only a value head. One reason is that this would require running the NN on tens of different board states (e.g. 40 legal moves in the starting position of Brandubh), while the policy head gives you an indication from only a single forward pass. We will also see later that the policy and value heads do well in combination.
     </p>
 
     <h3 id="encoding">Input and output encodings</h3>
     <p>
-      A key part in neural network design is choosing a sensible <em>encoding</em>, which means how to represent its input and output.
+      A key part of neural network design is choosing a sensible <em>encoding</em>, which means how to represent its input and output.
     </p>
     <p>
       <strong>Input encoding</strong><br>
-      The input encoding is relatively straightforward: Use one one-hot encoded board (see below) for each piece type. In Brandubh that's only three layers; (i) attacker soldiers (ii) defender soldiers (iii) defender king. You also need some input telling you which turn it is, and any other rule that cannot be directly inferred from looking at the board, like how many repetitions have happened.
+      The input encoding is relatively straightforward: Use one one-hot encoded board (see below) for each piece type. In Brandubh that's only three layers: (i) attacker soldiers (ii) defender soldiers (iii) defender king. You also need some input telling you which turn it is, and any other rule that cannot be directly inferred from looking at the board, like how many repetitions have happened.
     </p>
     <p>
       <strong>Output encoding</strong><br>
       Output encodings have more genuine design choices, with the optimal choice being less obvious, and depending on the properties of the game. The first half is relatively straightforward: Picking what pieces to move. Virtually every output encoding does this by one-hot encoding the entire board (for us $7\times 7$).
     </p>
     <p>
-      How to encode where to move the piece is trickier: You <em>can</em> also one-hot encode the entire "move to" board as another $7\times 7$ plane. However, you cannot simply stack these two vectors together into one $7\times 7 + 7\times 7 = 98$ element output, because the network cannot communicate <em>which</em> piece <span class="info" tabindex="0">is supposed to move where<span>If its "move from" vector says A4=0.29, B3=0.25, and D5=0.23, and its "move to" vector says B4=0.51, A3=0.21, you just know that it really wants to move some piece to B4, but no idea which piece.</span></span>. You must instead encode the explicit <em>combined</em> move-from-to output of size $7\times 7\times 7\times 7$, allowing the network to say "I want to move that piece there", solving the problem. 
+      How to encode where to move the piece is trickier: You <em>can</em> also one-hot encode the entire "move to" board as another $7\times 7$ plane. However, you cannot simply stack these two vectors together into one $7\times 7 + 7\times 7 = 98$ element output, because the network cannot communicate <em>which</em> piece <span class="info" tabindex="0">is supposed to move where<span>If its "move from" vector says A4=0.29, B3=0.25, and D5=0.23, and its "move to" vector says B4=0.51, A3=0.21, you just know that it really wants to move some piece to B4, but have no idea which piece.</span></span>. You must instead encode the explicit <em>combined</em> move-from-to output of size $7\times 7\times 7\times 7$, allowing the network to say "I want to move that piece there", solving the problem. 
     </p>
 
     <p>
@@ -200,13 +201,13 @@
     </p>
 
     <p>
-      Note that, as is common with output encodings, many (if not most) of the possible move encodings are illegal, and these are simply ignored even if the network gives them non-zero values, and the legal moves are re-normalized to 1.
+      Note that, as is common with output encodings, many (if not most) of the possible move encodings are illegal, and these are simply ignored even if the network gives them non-zero values, and the legal moves are renormalized to sum to 1.
     </p>
 
     <div class="remark">
     <strong>Why one-hot encoding is good</strong>
     <p>
-      When you are encoding something like chess pieces you could represent the pieces of each player as an 8x8 grid of integers [0,6], 0=empty, 1=pawn, 2=bishop, etc. This is a natural but horrible idea, and it's easy to understand why: Say the network has some nodes/weights/logic dedicated to knight moves, and understanding forks. This logic must activate when seeing a value 3, but <em>not</em> activate when seeing 0, 1, 2, 4, 5, and 6. You are asking the network to create highly non-linear responses just to decode the board pieces. The solution is <em>one-hot encoding</em>, where every piece type gets their own board, consisting only of 0s and 1s. The input will be 6x as large, but the network can now much more easily read off pieces and the logic of the board. In general, whenever you can take a concept that the network would have to figure out itself and instead make it an input, it's often worth it.
+      When you are encoding something like chess pieces you could represent the pieces of each player as an 8x8 grid of integers [0,6], 0=empty, 1=pawn, 2=bishop, etc. This is a natural but horrible idea, and it's easy to understand why: Say the network has some nodes/weights/logic dedicated to knight moves, and understanding forks. This logic must activate when seeing a value 3, but <em>not</em> activate when seeing 0, 1, 2, 4, 5, and 6. You are asking the network to create highly non-linear responses just to decode the board pieces. The solution is <em>one-hot encoding</em>, where every piece type gets its own board, consisting only of 0s and 1s. The input will be 6x as large, but the network can now much more easily read off pieces and the logic of the board. In general, whenever you can take a concept that the network would have to figure out itself and instead make it an input, it's often worth it.
     </p>
     </div>
 
@@ -221,7 +222,7 @@
 
     <p>
       <strong>Transformers</strong><br>
-      Transformers, the architecture in modern LLMs, use a mechanism called <em>attention</em>. This mechanism is not too dissimilar to the convolutional kernels, in that they convey relational information between different squares, but attention has two potential advantages for our purposes:
+      Transformers, the architecture in modern LLMs, use a mechanism called <em>attention</em>. This mechanism is not too dissimilar to the convolutional kernels, in that it conveys relational information between different squares, but attention has two potential advantages for our purposes:
     </p>
     <ol>
       <li>The attention mechanism can look anywhere on the board, which would require a very costly large kernel for CNNs.</li>
@@ -247,19 +248,19 @@
     </ul>
 
     <p>
-      800 is a quite typical number for simulation counts for these types of engines during training. In a brute-force sense, that is very few: In Brandubh it is not even enough to fully explore all the legal first 2 moves of the game (there are 960 such sequences). The simulation therefore only works when the policy and value heads provide highly helpful guidance. In Minimax engines like Stockfish much cheaper evaluations are used, giving as much as millions of simulated positions, but of much lower quality.
+      800 is a typical number of simulations during training. In a brute-force sense, that is very few: In Brandubh it is not even enough to fully explore all the legal first 2 moves of the game (there are 960 such sequences). The simulation therefore only works when the policy and value heads provide highly helpful guidance. In Minimax engines like Stockfish much cheaper evaluations are used, giving as many as millions of simulated positions, but of much lower quality.
     </p>
 
     <div class="remark">
       <p>
         <strong>Nodes</strong>
-        Each node is one board state, and each of its child nodes is a legal move (by the current player) from that board state. Note that the same board state can often be reached through multiple paths (i.e. lines of moves), but these will stay as separate entries in the node network.
+        Each node is one board state, and each of its child nodes is a legal move (by the current player) from that board state. Note that the same board state can often be reached through multiple paths (i.e. lines of moves), but these will stay as separate entries in the node tree.
       </p>
     </div>
 
     <figure>
       <img src="images/mcts-simulations-4-5.svg" alt="MCTS simulation illustration.">
-      <figcaption>Illustration of MCTS simulation nr 3 and 4. The top node is the current position (root node), and the 3 child nodes are the 3 legal moves. Each simulation parses the tree using some selection mechanism, until it reaches an unexplored node (move). It then evaluates that node with the neural network. Note that every other horizontal layer is an <em>opponent</em> move.</figcaption>
+      <figcaption>Illustration of MCTS simulations 3 and 4. The top node is the current position (root node), and the 3 child nodes are the 3 legal moves. Each simulation parses the tree using some selection mechanism, until it reaches an unexplored node (move). It then evaluates that node with the neural network. Note that every other horizontal layer is an <em>opponent</em> move.</figcaption>
     </figure>
 
     <h3 id="selection">Node selection</h3>
@@ -268,7 +269,7 @@
     </p>
     <p>
       The <em>mean action value</em> $Q(s,a)$ represents the <em>exploitation</em> weight of the choice. It is simply the mean of the value head output for all explored positions "downstream" of that move:
-      <span class="info" tabindex="0">ⓘ<span>In practice this is done by each node keeping track of how many times they have been visited, $N(s)$, and what the sum of values below them are, $W(s)$. When a simulation is done, it does a <em>backup</em>, where it traverses the nodes backwards, flipping the sign of the value at every step (since the players alternate), updating $W(s)$ and $N(s)$ so that its $Q=W/N$ value is easily accessible.</span></span>
+      <span class="info" tabindex="0">ⓘ<span>In practice this is done by each node keeping track of how many times they have been visited, $N(s)$, and what the sum of values below them is, $W(s)$. When a simulation is done, it does a <em>backup</em>, where it traverses the nodes backwards, flipping the sign of the value at every step (since the players alternate), updating $W(s)$ and $N(s)$ so that its $Q=W/N$ value is easily accessible.</span></span>
       $$\sum_{i=1}^N V(s_i)/N.$$
       It tells us how "well it went" the other times simulations went down this path. $Q(s,a)$ is always seen from the perspective of the player making the move at $s$: If every simulation down this path ended in a win for that player, $Q(s,a)=1$ for that move. Since the players take turns, a value that is good for one is equally bad for the other, so the opponent's nodes count the same values with the opposite sign.
       An unvisited node would get $Q=0/0$, and a common convention is to simply copy its parent's $Q$-value, saying that all child nodes are probably equally good as the parent node until we have checked.
@@ -283,7 +284,7 @@
       <li>$P(s,a)$ is the policy output, i.e. how much the policy network likes this move as opposed to the other possible moves.</li>
       <li>$N(s,a)$ is the number of previous visits to node (move) $a$.</li>
       <li>$N(s)$ is the total number of visits to the parent node, such that we have $N(s) = \sum_i N(s,a_i)$.</li>
-      <li>$c_\mathrm{puct}$ is just some constant for the exploration vs exploitation tradeoff, typically in the range 1 - 4.</li>
+      <li>$c_\mathrm{puct}$ is just some constant for the exploration vs exploitation tradeoff, typically in the range 1&ndash;4.</li>
     </ul>
     <p>
       It can be easier to understand this formula by approximating $1 + N(s,a) \approx N(s,a)$ and introducing $f(s,a) = N(s,a)/N(s)$ as the fraction of previous visits given to a move $a$. We then get
@@ -301,7 +302,7 @@
     <ol>
       <li>At each node (position), go down the path with the highest $Q+U$ score. In the beginning, the policy-guided exploration score ($U$) will dominate. As we get more visits and information from deeper nodes, the value-guided exploitation score ($Q$) becomes more important.</li>
       <li>When a node/position that has not yet been explored is chosen, evaluate the neural network on this position, and store its policy and value output.</li>
-      <li><em>Backup</em> the tree, traversing it in reverse order, to update the value-average at each node.</li>
+      <li><em>Back up</em> the tree, traversing it in reverse order, to update the value-average at each node.</li>
       <li>When we reach the top (root) node, the $Q$ and $U$ values of the path we went down will change, and step 1 is repeated, possibly selecting a different path to go down.</li>
     </ol>
     <p>
@@ -309,7 +310,7 @@
     </p>
     <figure>
       <img src="images/mcts-simulation-4-backup.svg" alt="MCTS simulation with back up step.">
-      <figcaption>Illustration of MCTS simulation nr 3 (left) with the backup step (right). Visit-count ($N$) values are shown as numbers on the nodes themselves, and $Q$ and $U$ values next to them. The simulation ended up at a node that was a clean loss, hard-coding the value of that node to -1. This new information is then backed up through the parent nodes. The discouraging result from the left path means that the middle path now has the highest $Q+U$ value, and will be the node chosen by simulation 4.</figcaption>
+      <figcaption>Illustration of MCTS simulation 3 (left) with the backup step (right). Visit-count ($N$) values are shown as numbers on the nodes themselves, and $Q$ and $U$ values next to them. The simulation ended up at a node that was a clean loss, hard-coding the value of that node to -1. This new information is then backed up through the parent nodes. The discouraging result from the left path means that the middle path now has the highest $Q+U$ value, and will be the node chosen by simulation 4.</figcaption>
     </figure>
 
     <p>
@@ -351,7 +352,7 @@
       </p>
       <ul>
         <li>Low temperature can create too little variety in games, especially since the network is playing against itself, and the training will overfit on a certain line of play.</li>
-        <li>High temperature can create too risky play, selecting frequent sub-optimal moves, and the network will not have as clean training data for its value head.</li>
+        <li>High temperature can create too risky play, frequently selecting sub-optimal moves, and the network will not have as clean training data for its value head.</li>
       </ul>
       <p>
         In AlphaZero and Leela Chess, the temperature typically starts at 1, giving more varied opening moves, and is decreased as the game goes on to 0 (or a low value), either as a step function or linearly decaying. High temperature during the opening and parts of the mid-game phases, where chess typically has a wide range of good moves, creates a diversity of self-play games. As we enter the second half of the game, we have already created a diverse set of games, and the temperature can be dialed back, to increase the game quality in the final and decisive moments.
@@ -365,7 +366,7 @@
       The main training loop is a repeating 2-step process:
     </p>
     <ol>
-      <li>Generate games: The network plays many games against itself using MCTS, with $\tau \geq 0$. For <em>every move</em> of every game, two things are stored in addition to the board state itself: (i) The final MCTS visit count $N(s,a)$. (ii) The final outcome of the game which the move was part of, $z \in \{-1, 0, +1\}$.</li>
+      <li>Generate games: The network plays many games against itself using MCTS, with $\tau > 0$. For <em>every move</em> of every game, two things are stored in addition to the board state itself: (i) The final MCTS visit count $N(s,a)$. (ii) The final outcome of the game which the move was part of, $z \in \{-1, 0, +1\}$.</li>
       <li>Train on games: Using regular backpropagation, the network is trained on the moves.</li>
     </ol>
     <p>
@@ -373,7 +374,7 @@
     </p>
 
     <p>
-      During step 2, the policy and value head are trained as follows:
+      During step 2, the policy and value heads are trained as follows:
     </p>
     <ol type="i">
       <li>The value head, $V(s)$, is simply trained on the final outcome of the game. In other words, the value head attempts to predict "with the current network as player, what is the final outcome of this board state?"</li>
@@ -391,7 +392,7 @@
     <div class="remark" id="bootstrap">
       <strong>The value-policy bootstrap</strong>
       <p>
-        The initial untrained network will simply recommend random moves, until one of its nodes hits the end of the game. The end of the game is hard-coded to +1/0/-1 regardless of what the value head says, so this information the policy can actually train on even before the value head understands a winning position. The value head will learn only from the actual game outcome. Even though the networks play randomly, the final positions before a win are likely better than average, so some actual information is learned. Even if the value head just learns what a completely won game looks like, this will start to propagate earlier into the game by the MCTS. As the network gets stronger, it starts seeing what mid-game positions more often end up in winning end-game positions, etc.
+        The initial untrained network will simply recommend random moves, until one of its nodes hits the end of the game. The end of the game is hard-coded to +1/0/-1 regardless of what the value head says, so the policy can actually train on this information even before the value head understands a winning position. The value head will learn only from the actual game outcome. Even though the network plays randomly, the final positions before a win are likely better than average, so some actual information is learned. Even if the value head just learns what a completely won game looks like, this will start to propagate earlier into the game by the MCTS. As the network gets stronger, it starts seeing which mid-game positions more often end up in winning end-game positions, etc.
       </p>
     </div>
 
@@ -417,7 +418,7 @@
       </p>
       <ol>
         <li>The policy is intentionally "broader". The value head trains on the sharp +1/-1 state of the game. The policy head is designed to, and can afford to, dedicate some of its attention to paths that might be promising, but are highly uncertain.</li>
-        <li>The policy head can learn things the value head can't see: The value head is only trained on the final game outcome of the game that actually resolved. The policy head is trained on its various searches. It might discover that "this side-line we thought was OK actually appears terrible on deeper inspection". Next time the same position is encountered, the policy (partially) remembers this already from the root node. The value head would only learn this if the game actually went down the side-line.</li>
+        <li>The policy head can learn things the value head can't see: The value head is only trained on the final outcome of the game that actually resolved. The policy head is trained on its various searches. It might discover that "this side-line we thought was OK actually appears terrible on deeper inspection". Next time the same position is encountered, the policy (partially) remembers this already from the root node. The value head would only learn this if the game actually went down the side-line.</li>
         <li>Shared learning: Both heads use the same network, which has to learn the key features of the game. Asking the network to predict different key concepts about the game can help the network learn better.</li>
       </ol>
     </div>
